@@ -35,8 +35,6 @@ function App() {
   const [orderMsg, setOrderMsg] = useState('');
   const [toast, setToast] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [adminOrders, setAdminOrders] = useState([]);
-  const [adminBookings, setAdminBookings] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const filtered = active === 'All' ? menu : menu.filter(item => item.category === active);
@@ -123,28 +121,6 @@ function App() {
     }
   }
 
-  async function loadAdminData() {
-    try {
-      const ordersRes = await fetch(`${API}/orders`);
-      const bookingsRes = await fetch(`${API}/bookings`);
-
-      setAdminOrders(await ordersRes.json());
-      setAdminBookings(await bookingsRes.json());
-    } catch {
-      alert('Please start backend first.');
-    }
-  }
-
-  async function deleteOrder(id) {
-    await fetch(`${API}/orders/${id}`, { method: 'DELETE' });
-    loadAdminData();
-  }
-
-  async function deleteBooking(id) {
-    await fetch(`${API}/bookings/${id}`, { method: 'DELETE' });
-    loadAdminData();
-  }
-
   useEffect(() => {
 
     setTimeout(() => {
@@ -203,7 +179,9 @@ function App() {
         <div className="heroText">
           <p className="eyebrow"><Coffee size={18}/> Premium coffee experience</p>
           <h1>Freshly brewed coffee for beautiful conversations.</h1>
-          <p className="heroPara">A professional cafe website with menu, cart, online ordering, table booking, gallery, offers, admin dashboard and backend API support.</p>
+          <p className="heroPara">
+            A professional cafe website with menu, cart, online ordering, table booking, gallery, offers and backend API support.
+          </p>
 
           <div className="heroActions">
             <a href="#menu">Explore Menu</a>
@@ -228,7 +206,6 @@ function App() {
           ['Fresh Beans','Premium roasted beans'],
           ['Online Orders','Cart + backend API'],
           ['Table Booking','Save bookings'],
-          ['Admin Dashboard','View and delete records']
         ].map(([a,b]) => (
           <div className="feature" key={a}>
             <ShieldCheck/>

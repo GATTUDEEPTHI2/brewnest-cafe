@@ -7,5 +7,14 @@
     "totalAmount": 129,
     "status": "Pending",
     "createdAt": "2026-05-07T11:09:51.067Z"
+  },
+  {
+    "id": 1778166870844,
+    "customerName": "Cafe Customer",
+    "phone": "Not provided",
+    "items": "Mocha Frappe x 1",
+    "totalAmount": 199,
+    "status": "Pending",
+    "createdAt": "2026-05-07T15:14:30.844Z"
   }
 ]
