@@ -178,7 +178,6 @@ function App() {
           <a href="#menu" onClick={() => setMenuOpen(false)}>Menu</a>
           <a href="#booking" onClick={() => setMenuOpen(false)}>Booking</a>
           <a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
-          <a href="#admin" onClick={() => setMenuOpen(false)}>Admin</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
 
@@ -379,56 +378,6 @@ function App() {
           <Star/>
           <p>“Beautiful ambience, smooth coffee, and fast service. The website feels premium and easy to use.”</p>
           <b>- Happy Customer</b>
-        </div>
-      </section>
-
-      <section id="admin" className="admin section">
-        <div className="sectionHead">
-          <p>Admin Dashboard</p>
-          <h2>Orders & Table Bookings</h2>
-        </div>
-
-        <button className="primary adminRefresh" onClick={loadAdminData}>
-          <RefreshCw size={18}/> Load Admin Data
-        </button>
-
-        <div className="adminGrid">
-          <div className="adminBox">
-            <h3>Orders</h3>
-
-            {adminOrders.length === 0 ? (
-              <p>No orders found.</p>
-            ) : (
-              adminOrders.map(order => (
-                <div className="adminCard" key={order.id}>
-                  <b>Order #{order.id}</b>
-                  <p>{order.items}</p>
-                  <p>Total: ₹{order.totalAmount}</p>
-                  <span>{order.status}</span>
-                  <button className="deleteBtn" onClick={() => deleteOrder(order.id)}>Delete</button>
-                </div>
-              ))
-            )}
-          </div>
-
-          <div className="adminBox">
-            <h3>Bookings</h3>
-
-            {adminBookings.length === 0 ? (
-              <p>No bookings found.</p>
-            ) : (
-              adminBookings.map(booking => (
-                <div className="adminCard" key={booking.id}>
-                  <b>{booking.name}</b>
-                  <p>Phone: {booking.phone}</p>
-                  <p>Guests: {booking.guests}</p>
-                  <p>{booking.date} at {booking.time}</p>
-                  <span>{booking.status}</span>
-                  <button className="deleteBtn" onClick={() => deleteBooking(booking.id)}>Delete</button>
-                </div>
-              ))
-            )}
-          </div>
         </div>
       </section>
 
