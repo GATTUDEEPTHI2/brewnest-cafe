@@ -16,5 +16,23 @@
     "totalAmount": 199,
     "status": "Pending",
     "createdAt": "2026-05-07T15:14:30.844Z"
+  },
+  {
+    "id": 1778169515474,
+    "customerName": "Cafe Customer",
+    "phone": "Not provided",
+    "items": "Veg Cheese Sandwich x 1, Mocha Frappe x 1",
+    "totalAmount": 358,
+    "status": "Pending",
+    "createdAt": "2026-05-07T15:58:35.474Z"
+  },
+  {
+    "id": 1778169585156,
+    "customerName": "Cafe Customer",
+    "phone": "Not provided",
+    "items": "Veg Cheese Sandwich x 2",
+    "totalAmount": 318,
+    "status": "Pending",
+    "createdAt": "2026-05-07T15:59:45.156Z"
   }
 ]
