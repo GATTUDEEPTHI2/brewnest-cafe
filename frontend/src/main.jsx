@@ -39,7 +39,15 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   const filtered = active === 'All' ? menu : menu.filter(item => item.category === active);
-  const total = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.qty, 0), [cart]);
+  const total = useMemo(
+    () =>
+      cart.reduce(
+        (sum, item) =>
+          sum + Number(item.price) * Number(item.qty || 1),
+        0
+      ),
+    [cart]
+  );
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   function showToast(message) {
@@ -240,9 +248,7 @@ function App() {
                 <p>{item.category}</p>
 
                 <div className="cardBottom">
-                  <b>
-                    ₹{item.price * item.qty}
-                  </b>
+                  <b>₹{item.price}</b>
 
                   {cartItem ? (
                     <div className="qtyBox">
@@ -299,7 +305,7 @@ function App() {
               <div className="cartRight">
 
                 <b>
-                  ₹{item.price * item.qty}
+                  ₹{Number(item.price) * Number(item.qty || 1)}
                 </b>
 
                 <button onClick={() => removeFromCart(item.id)}>
